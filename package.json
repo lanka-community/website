@@ -9,7 +9,9 @@
 		"preview": "astro preview",
 		"astro": "astro",
 		"check": "vp check && astro sync && tsc --noEmit --runExternalCode",
-		"fmt": "vp fmt"
+		"fmt": "vp fmt",
+		"test": "vp test run",
+		"test:e2e": "playwright test"
 	},
 	"dependencies": {
 		"@astrojs/starlight": "^0.42.6",
@@ -25,6 +27,7 @@
 	},
 	"devDependencies": {
 		"@astrojs/ts-content-mapper": "^0.2.0",
+		"@playwright/test": "^1.64.1",
 		"typescript": "^7.1.0-dev.20261014.1",
 		"vite-plus": "^1.2.0"
 	},
