@@ -7,12 +7,26 @@ pnpm install
 pnpm run dev      # локально: http://localhost:4321
 pnpm run build    # збірка в dist/
 pnpm run fmt      # відформатувати файли (Vite+, oxfmt)
-pnpm run check    # перевірка форматування і лінт (Vite+)
+pnpm run check    # форматування і лінт (Vite+), перевірка типів (tsc)
 ```
 
 Конфіг Vite+ — `vite.config.ts`. Сайт збирає Astro, Vite+ відповідає лише за форматування і лінт. CI перед деплоєм запускає `pnpm run check`.
 
 Push у `main` автоматично деплоїть сайт на Vercel (`.github/workflows/deploy.yml`).
+
+## Перевірка типів
+
+`tsc` перевіряє `.ts` і `.astro`. Файли `.astro` він читає через `@astrojs/ts-content-mapper`, звідси прапорець `--runExternalCode` у скрипті `check`.
+
+> [!WARNING]
+> **Тимчасово: нічна збірка TypeScript.**
+> Маппер потребує TypeScript 7.1+, а 7.1 поки є лише нічною збіркою (`typescript@next`), і сам маппер експериментальний. Нова нічна збірка може зламати `pnpm run check` у CI.
+>
+> Коли вийде стабільний TypeScript 7.1:
+>
+> 1. `pnpm add -D typescript@^7.1.0`
+> 2. Перевірити, чи `@astrojs/ts-content-mapper` вже не експериментальний, і оновити його.
+> 3. `pnpm run check`, прибрати цю примітку.
 
 ## Структура
 
@@ -38,7 +52,7 @@ internal/
 └── plan-vprovadzhennia.md       Внутрішній план для організаторів (на сайт не потрапляє)
 ```
 
-Порядок сторінок у меню задає `sidebar.order` у фронтматері, групи меню — `astro.config.mjs`.
+Порядок сторінок у меню задає `sidebar.order` у фронтматері, групи меню — `astro.config.ts`.
 
 ## Як публікувати нову версію
 
