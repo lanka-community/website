@@ -1,8 +1,15 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
+import vercel from '@astrojs/vercel';
 import starlight from '@astrojs/starlight';
 import starlightThemeRapide from 'starlight-theme-rapide';
 
 export default defineConfig({
+	adapter: vercel(),
+	env: {
+		schema: {
+			GITHUB_FEEDBACK_TOKEN: envField.string({ context: 'server', access: 'secret' }),
+		},
+	},
 	integrations: [
 		starlight({
 			title: 'Польовий посібник Aegis',
@@ -10,6 +17,7 @@ export default defineConfig({
 			customCss: ['./src/styles/theme.css'],
 			components: {
 				ThemeProvider: './src/components/ThemeProvider.astro',
+				PageFrame: './src/components/PageFrame.astro',
 			},
 			locales: {
 				root: { label: 'Українська', lang: 'uk' },

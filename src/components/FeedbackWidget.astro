@@ -1,0 +1,315 @@
+<aegis-feedback>
+	<button type="button" class="fb-trigger" data-open aria-label="Запропонувати правку" title="Запропонувати правку">
+		<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+			<path
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 9h8M8 13h5"></path>
+		</svg>
+	</button>
+
+	<button type="button" class="fb-pin" data-open hidden>Запропонувати правку</button>
+
+	<dialog aria-labelledby="fb-heading">
+		<form method="dialog">
+			<h2 id="fb-heading">Запропонувати правку</h2>
+			<p class="fb-hint">Порада: виділіть текст на сторінці, і він сам потрапить у поле «Було».</p>
+
+			<label>
+				Розділ
+				<input name="section" maxlength="200" placeholder="Напр. «Розподіл ролей»" />
+			</label>
+			<label>
+				Було
+				<textarea name="from" rows="3" maxlength="2000" placeholder="Що написано зараз"></textarea>
+			</label>
+			<label>
+				Має бути
+				<textarea name="to" rows="3" maxlength="2000" placeholder="Як має бути"></textarea>
+			</label>
+			<label>
+				Коментар
+				<textarea name="comment" rows="3" maxlength="4000" placeholder="Чому, або що ще змінити"></textarea>
+			</label>
+
+			<label class="fb-trap" aria-hidden="true">
+				Website <input name="website" tabindex="-1" autocomplete="off" />
+			</label>
+
+			<p class="fb-status" role="status"></p>
+
+			<div class="fb-actions">
+				<button type="button" data-close>Скасувати</button>
+				<button type="submit" value="send" class="fb-send">Надіслати</button>
+			</div>
+		</form>
+	</dialog>
+</aegis-feedback>
+
+<script>
+	class AegisFeedback extends HTMLElement {
+		#dialog = this.querySelector('dialog')!;
+		#form = this.querySelector('form')!;
+		#status = this.querySelector<HTMLElement>('.fb-status')!;
+		#send = this.querySelector<HTMLButtonElement>('.fb-send')!;
+		#pin = this.querySelector<HTMLButtonElement>('.fb-pin')!;
+		#openedAt = 0;
+		#pressedBackdrop = false;
+		#pinTimer = 0;
+
+		connectedCallback() {
+			for (const trigger of this.querySelectorAll('[data-open]')) {
+				// Keep the reader's text selection alive so #open can copy it into «Було».
+				trigger.addEventListener('mousedown', (event) => event.preventDefault());
+				trigger.addEventListener('click', () => this.#open());
+			}
+			this.querySelector('[data-close]')!.addEventListener('click', () => this.#dialog.close());
+			// A drag from a textarea that ends on the backdrop also clicks the dialog, so both ends must be on it.
+			this.#dialog.addEventListener('pointerdown', (event) => {
+				this.#pressedBackdrop = event.target === this.#dialog;
+			});
+			this.#dialog.addEventListener('click', (event) => {
+				if (this.#pressedBackdrop && event.target === this.#dialog) this.#dialog.close();
+			});
+			document.addEventListener('selectionchange', () => {
+				clearTimeout(this.#pinTimer);
+				this.#pinTimer = window.setTimeout(() => this.#placePin(), 150);
+			});
+			this.#form.addEventListener('submit', (event) => {
+				event.preventDefault();
+				void this.#submit();
+			});
+		}
+
+		#placePin() {
+			const selection = getSelection();
+			const range = selection && !selection.isCollapsed && selection.rangeCount ? selection.getRangeAt(0) : null;
+			const common = range?.commonAncestorContainer;
+			const inContent = (common instanceof Element ? common : common?.parentElement)?.closest('.sl-markdown-content');
+			if (!range || !inContent || !selection?.toString().trim() || this.#dialog.open) {
+				this.#pin.hidden = true;
+				return;
+			}
+			const rect = range.getBoundingClientRect();
+			const center = Math.min(Math.max(rect.left + rect.width / 2, 100), innerWidth - 100);
+			this.#pin.style.top = `${rect.bottom + scrollY + 10}px`;
+			this.#pin.style.left = `${center + scrollX}px`;
+			this.#pin.hidden = false;
+		}
+
+		#open() {
+			this.#pin.hidden = true;
+			const selection = getSelection();
+			const selected = selection?.toString().trim();
+			if (selected) {
+				this.#field('from').value = selected;
+				const heading = selection?.anchorNode && nearestHeading(selection.anchorNode);
+				if (heading) this.#field('section').value = heading;
+			}
+			this.#status.textContent = '';
+			this.#openedAt = Date.now();
+			this.#dialog.showModal();
+		}
+
+		#field(name: string) {
+			return this.#form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+		}
+
+		async #submit() {
+			if (!this.#field('to').value.trim() && !this.#field('comment').value.trim()) {
+				this.#status.textContent = 'Заповніть «Має бути» або «Коментар».';
+				return;
+			}
+			const data = new FormData(this.#form);
+			data.set('page', location.pathname);
+			data.set('pageTitle', document.querySelector('h1')?.textContent?.trim() ?? document.title);
+			data.set('openedAt', String(this.#openedAt));
+
+			this.#send.disabled = true;
+			this.#status.textContent = 'Надсилаємо…';
+			try {
+				const res = await fetch('/api/feedback', { method: 'POST', body: data });
+				if (!res.ok) throw new Error(String(res.status));
+				this.#form.reset();
+				this.#status.textContent = 'Дякуємо! Правку передано редакторам.';
+				setTimeout(() => this.#dialog.close(), 1500);
+			} catch {
+				this.#status.textContent = 'Не вдалося надіслати. Спробуйте ще раз.';
+			} finally {
+				this.#send.disabled = false;
+			}
+		}
+	}
+
+	function nearestHeading(node: Node): string | undefined {
+		const headings = document.querySelectorAll('.sl-markdown-content :is(h2, h3)');
+		let found: Element | undefined;
+		for (const heading of headings) {
+			if (heading.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING) found = heading;
+			else break;
+		}
+		return found?.textContent?.trim();
+	}
+
+	customElements.define('aegis-feedback', AegisFeedback);
+</script>
+
+<style>
+	.fb-trigger {
+		position: fixed;
+		inset-inline-end: 1.25rem;
+		inset-block-end: 1.25rem;
+		z-index: var(--sl-z-index-menu);
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 50%;
+		background: var(--sl-color-accent);
+		color: var(--sl-color-black);
+		box-shadow: var(--sl-shadow-md);
+		cursor: pointer;
+		transition: transform 150ms ease-out;
+	}
+
+	.fb-trigger:active {
+		transform: scale(0.95);
+	}
+
+	.fb-pin {
+		position: absolute;
+		z-index: var(--sl-z-index-menu);
+		translate: -50% 0;
+		padding: 0.375rem 0.75rem;
+		border: 0;
+		border-radius: 999px;
+		background: var(--sl-color-accent);
+		color: var(--sl-color-black);
+		box-shadow: var(--sl-shadow-md);
+		font-family: var(--aegis-font-label);
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
+		white-space: nowrap;
+		cursor: pointer;
+		animation: fb-pin-in 150ms ease-out;
+	}
+
+	.fb-pin[hidden] {
+		display: none;
+	}
+
+	@keyframes fb-pin-in {
+		from {
+			opacity: 0;
+			scale: 0.95;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.fb-pin {
+			animation: none;
+		}
+	}
+
+	dialog {
+		margin: auto;
+		width: min(32rem, calc(100vw - 2rem));
+		padding: 0;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		box-shadow: var(--sl-shadow-lg);
+	}
+
+	dialog::backdrop {
+		background: rgb(0 0 0 / 0.6);
+	}
+
+	form {
+		padding: 1.5rem;
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	h2 {
+		margin: 0;
+		font-family: var(--aegis-font-heading);
+		font-size: var(--sl-text-h4);
+		color: var(--sl-color-white);
+	}
+
+	.fb-hint,
+	.fb-status {
+		margin: 0;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+
+	.fb-status:empty {
+		display: none;
+	}
+
+	label {
+		display: grid;
+		gap: 0.25rem;
+		font-family: var(--aegis-font-label);
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
+	}
+
+	input,
+	textarea {
+		width: 100%;
+		padding: 0.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.25rem;
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-white);
+		font: inherit;
+		font-family: var(--sl-font);
+		resize: vertical;
+	}
+
+	.fb-trap {
+		position: absolute;
+		left: -10000px;
+	}
+
+	.fb-actions {
+		display: flex;
+		justify-content: flex-end;
+		gap: 0.5rem;
+	}
+
+	.fb-actions button {
+		padding: 0.5rem 1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.25rem;
+		background: transparent;
+		color: var(--sl-color-white);
+		font-family: var(--aegis-font-label);
+		cursor: pointer;
+	}
+
+	.fb-actions .fb-send {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent);
+		color: var(--sl-color-black);
+	}
+
+	.fb-send:disabled {
+		opacity: 0.6;
+		cursor: wait;
+	}
+
+	@media print {
+		aegis-feedback {
+			display: none;
+		}
+	}
+</style>
