@@ -1,10 +1,16 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightThemeRapide from 'starlight-theme-rapide';
 
 export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Польовий посібник Aegis',
+			plugins: [starlightThemeRapide()],
+			customCss: ['./src/styles/theme.css'],
+			components: {
+				ThemeProvider: './src/components/ThemeProvider.astro',
+			},
 			locales: {
 				root: { label: 'Українська', lang: 'uk' },
 			},
