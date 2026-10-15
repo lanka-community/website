@@ -8,15 +8,18 @@
 		"build": "astro build",
 		"preview": "astro preview",
 		"astro": "astro",
-		"check": "vp check",
+		"check": "vp check && astro sync && tsc --noEmit --runExternalCode",
 		"fmt": "vp fmt"
 	},
 	"dependencies": {
 		"@astrojs/starlight": "^0.42.6",
 		"astro": "^7.2.10",
-		"sharp": "^0.35.3"
+		"sharp": "^0.35.3",
+		"vite": "^8.3.4"
 	},
 	"devDependencies": {
+		"@astrojs/ts-content-mapper": "^0.2.0",
+		"typescript": "^7.1.0-dev.20261014.1",
 		"vite-plus": "^1.2.0"
 	},
 	"packageManager": "pnpm@12.11.2+sha512.25a51652a196785af5f28bda6dfe8dc582ebefa4ac1d180221ce1390231c5fb76637822ea4b6e4633ce74acdcb0a77f725af11bad38177fdeddaee818a955cb9"
