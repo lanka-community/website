@@ -14,8 +14,32 @@ async function dragSelect(page: Page, from: string | Locator, to: string | Locat
 
 const form = (page: Page) => page.getByRole('dialog', { name: 'Запропонувати правку' });
 const pin = (page: Page) => page.locator('.fb-pin');
+const toast = (page: Page) => page.locator('.fb-toast');
 const isOpen = (page: Page) =>
 	page.locator('dialog[aria-labelledby=fb-heading]').evaluate((d: HTMLDialogElement) => d.open);
+
+async function fillValid(page: Page) {
+	await form(page).getByLabel('Розділ').fill('Проблема');
+	await form(page).getByLabel('Було').fill('Старий текст');
+	await form(page).getByLabel('Має бути').fill('Новий текст');
+	await form(page).getByLabel('Коментар').fill('Так домовились на AAR після гри');
+}
+
+function countRequests(page: Page) {
+	let requests = 0;
+	void page.route('/api/feedback', (route) => {
+		requests++;
+		return route.fulfill({ status: 201 });
+	});
+	return () => requests;
+}
+
+async function expectTopRight(page: Page) {
+	const box = (await toast(page).boundingBox())!;
+	const viewport = page.viewportSize()!;
+	expect(box.x + box.width).toBeGreaterThan(viewport.width - 40);
+	expect(box.y).toBeLessThan(120);
+}
 
 test.describe('selection button', () => {
 	test('offers an edit for selected article text and prefills the form with it', async ({
@@ -88,7 +112,7 @@ test.describe('feedback form', () => {
 		expect(await isOpen(page)).toBe(true);
 	});
 
-	test('sends the edit with the page it was made on, thanks the reader and closes', async ({
+	test('sends the edit with the page it was made on, closes and confirms in a corner notification', async ({
 		page,
 	}) => {
 		let sent: URLSearchParams | undefined;
@@ -102,40 +126,73 @@ test.describe('feedback form', () => {
 			await route.fulfill({ status: 201 });
 		});
 
-		await form(page).getByLabel('Має бути').fill('Новий текст');
+		await fillValid(page);
 		await form(page).getByRole('button', { name: 'Надіслати' }).click();
 
-		await expect(form(page).getByRole('status')).toHaveText('Дякуємо! Правку передано редакторам.');
+		await expect(toast(page)).toHaveText('Дякуємо! Правку передано редакторам.');
+		await expectTopRight(page);
+		expect(await isOpen(page)).toBe(false);
 		expect(sent?.get('page')).toBe('/fokusy/80-20/');
 		expect(sent?.get('pageTitle')).toBe('Фокус 2: 80/20');
 		expect(sent?.get('to')).toBe('Новий текст');
-		await expect.poll(() => isOpen(page)).toBe(false);
 	});
 
-	test('keeps the text and asks to retry when sending fails', async ({ page }) => {
+	test('keeps the form and text and reports the failure in a corner notification', async ({
+		page,
+	}) => {
 		await page.route('/api/feedback', (route) => route.fulfill({ status: 502 }));
 
-		await form(page).getByLabel('Має бути').fill('Новий текст');
+		await fillValid(page);
 		await form(page).getByRole('button', { name: 'Надіслати' }).click();
 
-		await expect(form(page).getByRole('status')).toHaveText(
-			'Не вдалося надіслати. Спробуйте ще раз.',
-		);
+		await expect(toast(page)).toHaveText('Не вдалося надіслати. Спробуйте ще раз.');
+		await expectTopRight(page);
 		await expect(form(page).getByLabel('Має бути')).toHaveValue('Новий текст');
 		expect(await isOpen(page)).toBe(true);
 	});
 
-	test('asks for new text or a comment before sending', async ({ page }) => {
-		let requests = 0;
-		await page.route('/api/feedback', (route) => {
-			requests++;
-			return route.fulfill({ status: 201 });
-		});
+	test('hides the notification by itself after a few seconds', async ({ page }) => {
+		await page.route('/api/feedback', (route) => route.fulfill({ status: 201 }));
 
-		await form(page).getByLabel('Було').fill('Старий текст');
+		await fillValid(page);
+		await form(page).getByRole('button', { name: 'Надіслати' }).click();
+		await expect(toast(page)).toBeVisible();
+
+		await expect(toast(page)).toBeHidden({ timeout: 6000 });
+	});
+
+	test('does not send until every field is filled', async ({ page }) => {
+		const requests = countRequests(page);
+
+		await form(page).getByLabel('Має бути').fill('Новий текст');
 		await form(page).getByRole('button', { name: 'Надіслати' }).click();
 
-		await expect(form(page).getByRole('status')).toHaveText('Заповніть «Має бути» або «Коментар».');
-		expect(requests).toBe(0);
+		for (const label of ['Розділ', 'Було', 'Коментар'])
+			expect(
+				await form(page)
+					.getByLabel(label)
+					.evaluate((f: HTMLTextAreaElement) => f.validity.valueMissing),
+			).toBe(true);
+		expect(await isOpen(page)).toBe(true);
+		expect(requests()).toBe(0);
+	});
+
+	test('does not send an explanation shorter than 20 characters', async ({ page }) => {
+		const requests = countRequests(page);
+
+		await fillValid(page);
+		await form(page).getByLabel('Коментар').fill('а'.repeat(19));
+		await form(page).getByRole('button', { name: 'Надіслати' }).click();
+
+		expect(
+			await form(page)
+				.getByLabel('Коментар')
+				.evaluate((f: HTMLTextAreaElement) => f.validity.tooShort),
+		).toBe(true);
+		expect(requests()).toBe(0);
+	});
+
+	test('tells the reader the explanation needs at least 20 characters', async ({ page }) => {
+		await expect(form(page).getByLabel('Коментар')).toHaveAttribute('placeholder', /20 символів/);
 	});
 });

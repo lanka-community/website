@@ -7,16 +7,16 @@ const REPO = 'arma-reforger-competitive/aegis-posibnyk';
 const LABELS = ['feedback', 'needs-triage'];
 const MIN_FILL_MS = 3000;
 
-const LIMITS = {
-	page: 300,
-	pageTitle: 200,
-	section: 200,
-	from: 2000,
-	to: 2000,
-	comment: 4000,
+const LENGTHS = {
+	page: { min: 1, max: 300 },
+	pageTitle: { min: 0, max: 200 },
+	section: { min: 1, max: 200 },
+	from: { min: 1, max: 2000 },
+	to: { min: 1, max: 2000 },
+	comment: { min: 20, max: 4000 },
 } as const;
 
-type Field = keyof typeof LIMITS;
+type Field = keyof typeof LENGTHS;
 type Feedback = Record<Field, string>;
 
 function parse(form: FormData): Feedback | null {
@@ -25,13 +25,15 @@ function parse(form: FormData): Feedback | null {
 	if (!(openedAt > 0) || Date.now() - openedAt < MIN_FILL_MS) return null;
 
 	const feedback = {} as Feedback;
-	for (const [field, max] of Object.entries(LIMITS) as [Field, number][]) {
+	for (const [field, { min, max }] of Object.entries(LENGTHS) as [
+		Field,
+		{ min: number; max: number },
+	][]) {
 		const value = String(form.get(field) ?? '').trim();
-		if (value.length > max) return null;
+		if (value.length < min || value.length > max) return null;
 		feedback[field] = value;
 	}
 	if (!feedback.page.startsWith('/')) return null;
-	if (!feedback.to && !feedback.comment) return null;
 	return feedback;
 }
 
@@ -45,18 +47,15 @@ const quote = (text: string) =>
 		.join('\n');
 
 function toIssue(f: Feedback, origin: string) {
-	const subject = f.to || f.comment;
-	const title = `[Відгук] ${f.pageTitle || f.page}: ${subject.slice(0, 60)}${subject.length > 60 ? '…' : ''}`;
+	const title = `[Відгук] ${f.pageTitle || f.page}: ${f.to.slice(0, 60)}${f.to.length > 60 ? '…' : ''}`;
 	const body = [
 		`**Сторінка:** [${defuse(f.pageTitle || f.page)}](${origin}${f.page})`,
-		f.section && `**Розділ:** ${defuse(f.section)}`,
-		f.from && `**Було:**\n${quote(f.from)}`,
-		f.to && `**Має бути:**\n${quote(f.to)}`,
-		f.comment && `**Коментар:**\n${quote(f.comment)}`,
+		`**Розділ:** ${defuse(f.section)}`,
+		`**Було:**\n${quote(f.from)}`,
+		`**Має бути:**\n${quote(f.to)}`,
+		`**Коментар:**\n${quote(f.comment)}`,
 		'---\n_Надіслано анонімно через віджет відгуків на сайті._',
-	]
-		.filter(Boolean)
-		.join('\n\n');
+	].join('\n\n');
 	return { title: defuse(title), body, labels: LABELS };
 }
 
