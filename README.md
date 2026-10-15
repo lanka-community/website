@@ -3,14 +3,14 @@
 Сайт на **Astro Starlight**. Тексти в Markdown у `src/content/docs/`, це єдине джерело для сайту, презентації і карток у Discord.
 
 ```bash
-npm install
-npm run dev      # локально: http://localhost:4321
-npm run build    # збірка в dist/
-npm run fmt      # відформатувати файли (Vite+, oxfmt)
-npm run check    # перевірка форматування і лінт (Vite+)
+pnpm install
+pnpm run dev      # локально: http://localhost:4321
+pnpm run build    # збірка в dist/
+pnpm run fmt      # відформатувати файли (Vite+, oxfmt)
+pnpm run check    # перевірка форматування і лінт (Vite+)
 ```
 
-Конфіг Vite+ — `vite.config.ts`. Сайт збирає Astro, Vite+ відповідає лише за форматування і лінт. CI перед деплоєм запускає `npm run check`.
+Конфіг Vite+ — `vite.config.ts`. Сайт збирає Astro, Vite+ відповідає лише за форматування і лінт. CI перед деплоєм запускає `pnpm run check`.
 
 Push у `main` автоматично деплоїть сайт на Vercel (`.github/workflows/deploy.yml`).
 
