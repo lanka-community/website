@@ -2,7 +2,7 @@
 
 Commit messages follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), written in English. The guide's version (`v1.0`, `v1.1`, …) follows [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html), and the commit type decides the bump.
 
-Two readers: the doctrine council deciding what goes into the next version, and whoever runs `git log` a year from now to learn why a line exists.
+Two readers: the maintainer deciding what goes into the next version, and whoever runs `git log` a year from now to learn why a line exists.
 
 ## Format
 
@@ -26,7 +26,7 @@ The product is the guide in `src/content/docs/`. Everything else is tooling arou
 | -------- | ----------------------------------------------------------------- | ----- |
 | `feat`   | New guide content players act on: a section, rule, role, page     | MINOR |
 | `fix`    | Correction to guide content: wording, typo, wrong fact, dead link | PATCH |
-| `docs`   | Repo docs: `README.md`, `AGENTS.md`, `docs/`, `internal/`         | none  |
+| `docs`   | Repo docs: `README.md`, `AGENTS.md`, `GLOSSARY.md`, `docs/`       | none  |
 | `style`  | Formatter output only, no wording change                          | none  |
 | `build`  | Dependencies, `package.json`, Astro / Vite+ config                | none  |
 | `ci`     | `.github/workflows/`                                              | none  |
@@ -45,7 +45,7 @@ Optional. The content folder that changed (`struktura`, `roli`, `fokusy`, `pidho
 
 - Imperative, lowercase, no trailing period: it completes _"Applying this commit will…"_.
 - 72 characters or fewer, type and scope included.
-- The effect on the reader, not the edit: `fix(roli): make the TL lead the fight in 4-5 squads`, not `fix(roli): update serzhant.md`.
+- The effect on the reader, not the edit: `fix(roli): make the FTL lead the fight in 4-5 squads`, not `fix(roli): update ftl.md`.
 
 ## Body and footers
 
