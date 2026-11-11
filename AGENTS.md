@@ -4,7 +4,7 @@
 
 ### Issue tracker
 
-Issues live in GitHub Issues (`arma-reforger-competitive/aegis-posibnyk`), managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues (`arma-reforger-competitive/posibnyk`), managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Domain docs
 
