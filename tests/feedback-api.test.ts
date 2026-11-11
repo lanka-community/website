@@ -4,11 +4,11 @@ import { POST } from '../src/pages/api/feedback';
 const ORIGIN = 'https://posibnyk.example';
 
 const VALID = {
-	page: '/roli/serzhant/',
-	pageTitle: 'Сержант',
+	page: '/roli/ftl/',
+	pageTitle: 'FTL',
 	section: 'Обовʼязки',
-	from: 'TL веде бій',
-	to: 'TL веде бій у відділеннях 4-5',
+	from: 'FTL веде бій',
+	to: 'FTL веде бій у відділеннях 4-5',
 	comment: 'Так домовились на AAR після гри',
 };
 
@@ -44,13 +44,13 @@ describe('POST /api/feedback', () => {
 		);
 		expect(init.method).toBe('POST');
 		expect(github.sentIssue()).toEqual({
-			title: '[Відгук] Сержант: TL веде бій у відділеннях 4-5',
+			title: '[Відгук] FTL: FTL веде бій у відділеннях 4-5',
 			labels: ['feedback', 'needs-triage'],
 			body: [
-				'**Сторінка:** [Сержант](https://posibnyk.example/roli/serzhant/)',
+				'**Сторінка:** [FTL](https://posibnyk.example/roli/ftl/)',
 				'**Розділ:** Обовʼязки',
-				'**Було:**\n> TL веде бій',
-				'**Має бути:**\n> TL веде бій у відділеннях 4-5',
+				'**Було:**\n> FTL веде бій',
+				'**Має бути:**\n> FTL веде бій у відділеннях 4-5',
 				'**Коментар:**\n> Так домовились на AAR після гри',
 				'---\n_Надіслано анонімно через віджет відгуків на сайті._',
 			].join('\n\n'),
@@ -72,9 +72,7 @@ describe('POST /api/feedback', () => {
 
 		await submit({ pageTitle: '' });
 
-		expect(github.sentIssue().title).toBe(
-			'[Відгук] /roli/serzhant/: TL веде бій у відділеннях 4-5',
-		);
+		expect(github.sentIssue().title).toBe('[Відгук] /roli/ftl/: FTL веде бій у відділеннях 4-5');
 	});
 
 	test('cuts a long title subject to 60 characters', async () => {
@@ -82,7 +80,7 @@ describe('POST /api/feedback', () => {
 
 		await submit({ to: 'а'.repeat(61) });
 
-		expect(github.sentIssue().title).toBe(`[Відгук] Сержант: ${'а'.repeat(60)}…`);
+		expect(github.sentIssue().title).toBe(`[Відгук] FTL: ${'а'.repeat(60)}…`);
 	});
 
 	test('quotes every line of multi-line text', async () => {

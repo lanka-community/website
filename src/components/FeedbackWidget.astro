@@ -1,4 +1,4 @@
-<aegis-feedback>
+<feedback-widget>
 	<button type="button" class="fb-trigger" data-open aria-label="Запропонувати правку" title="Запропонувати правку">
 		<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
 			<path
@@ -53,10 +53,10 @@
 	</dialog>
 
 	<div class="fb-toast" popover="manual" role="status"></div>
-</aegis-feedback>
+</feedback-widget>
 
 <script>
-	class AegisFeedback extends HTMLElement {
+	class FeedbackWidgetElement extends HTMLElement {
 		#dialog = this.querySelector('dialog')!;
 		#form = this.querySelector('form')!;
 		#toast = this.querySelector<HTMLElement>('.fb-toast')!;
@@ -167,7 +167,7 @@
 		return found?.textContent?.trim();
 	}
 
-	customElements.define('aegis-feedback', AegisFeedback);
+	customElements.define('feedback-widget', FeedbackWidgetElement);
 </script>
 
 <style>
@@ -203,7 +203,7 @@
 		background: var(--sl-color-accent);
 		color: var(--sl-color-black);
 		box-shadow: var(--sl-shadow-md);
-		font-family: var(--aegis-font-label);
+		font-family: var(--font-label);
 		font-size: var(--sl-text-sm);
 		font-weight: 500;
 		white-space: nowrap;
@@ -251,7 +251,7 @@
 
 	h2 {
 		margin: 0;
-		font-family: var(--aegis-font-heading);
+		font-family: var(--font-heading);
 		font-size: var(--sl-text-h4);
 		color: var(--sl-color-white);
 	}
@@ -301,7 +301,7 @@
 	label {
 		display: grid;
 		gap: 0.25rem;
-		font-family: var(--aegis-font-label);
+		font-family: var(--font-label);
 		font-size: var(--sl-text-sm);
 		font-weight: 500;
 	}
@@ -336,7 +336,7 @@
 		border-radius: 0.25rem;
 		background: transparent;
 		color: var(--sl-color-white);
-		font-family: var(--aegis-font-label);
+		font-family: var(--font-label);
 		cursor: pointer;
 	}
 
@@ -352,7 +352,7 @@
 	}
 
 	@media print {
-		aegis-feedback {
+		feedback-widget {
 			display: none;
 		}
 	}

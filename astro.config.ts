@@ -12,7 +12,7 @@ export default defineConfig({
 	},
 	integrations: [
 		starlight({
-			title: 'Польовий посібник Aegis',
+			title: 'Польовий посібник',
 			plugins: [starlightThemeRapide()],
 			customCss: ['./src/styles/theme.css'],
 			components: {

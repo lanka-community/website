@@ -8,15 +8,15 @@
 :root {
 	--sl-font: 'Inter Variable', system-ui, sans-serif;
 	--sl-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-	--aegis-font-heading: 'Oswald Variable', sans-serif;
-	--aegis-font-label: 'Roboto Condensed', 'Inter Variable', sans-serif;
+	--font-heading: 'Oswald Variable', sans-serif;
+	--font-label: 'Roboto Condensed', 'Inter Variable', sans-serif;
 }
 
 /* Headings: condensed display face, sentence case for long Ukrainian titles. */
 .site-title,
 h1#_top,
 .sl-markdown-content :is(h2, h3) {
-	font-family: var(--aegis-font-heading);
+	font-family: var(--font-heading);
 	letter-spacing: 0.01em;
 }
 
@@ -42,7 +42,7 @@ h1#_top,
 .sidebar-content .top-level > li > details > summary .large,
 .right-sidebar h2,
 .sl-markdown-content :is(h4, th) {
-	font-family: var(--aegis-font-label);
+	font-family: var(--font-label);
 	font-weight: 700;
 	letter-spacing: 0.15em;
 	text-transform: uppercase;
