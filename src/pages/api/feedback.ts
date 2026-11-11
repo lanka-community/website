@@ -3,7 +3,7 @@ import { GITHUB_FEEDBACK_TOKEN } from 'astro:env/server';
 
 export const prerender = false;
 
-const REPO = 'arma-reforger-competitive/aegis-posibnyk';
+const REPO = 'arma-reforger-competitive/posibnyk';
 const LABELS = ['feedback', 'needs-triage'];
 const MIN_FILL_MS = 3000;
 
