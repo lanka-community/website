@@ -47,10 +47,12 @@ test.describe('selection button', () => {
 	}) => {
 		await page.goto('/fokusy/80-20/');
 
-		await dragSelect(page, 'Зараз офіцери на Aegis');
+		await dragSelect(page, 'Часто SL грають як стрільці з рацією');
 		await pin(page).click();
 
-		await expect(form(page).getByLabel('Було')).toHaveValue(/^Зараз офіцери на Aegis/);
+		await expect(form(page).getByLabel('Було')).toHaveValue(
+			/^Часто SL грають як стрільці з рацією/,
+		);
 		await expect(form(page).getByLabel('Розділ')).toHaveValue('Проблема');
 	});
 
@@ -73,7 +75,7 @@ test.describe('selection button', () => {
 
 	test('disappears when the selection is cleared', async ({ page }) => {
 		await page.goto('/fokusy/80-20/');
-		await dragSelect(page, 'Зараз офіцери на Aegis');
+		await dragSelect(page, 'Часто SL грають як стрільці з рацією');
 		await expect(pin(page)).toBeVisible();
 
 		await page.getByRole('heading', { name: 'Фокус 2: 80/20' }).click();
