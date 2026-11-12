@@ -2,6 +2,7 @@ import { defineConfig, envField } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import starlight from '@astrojs/starlight';
 import starlightThemeRapide from 'starlight-theme-rapide';
+import starlightLinksValidator from 'starlight-links-validator';
 
 export default defineConfig({
 	adapter: vercel(),
@@ -13,7 +14,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Польовий посібник',
-			plugins: [starlightThemeRapide()],
+			plugins: [starlightThemeRapide(), starlightLinksValidator()],
 			customCss: ['./src/styles/theme.css'],
 			components: {
 				ThemeProvider: './src/components/ThemeProvider.astro',

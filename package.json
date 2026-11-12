@@ -28,6 +28,7 @@
 	"devDependencies": {
 		"@astrojs/ts-content-mapper": "^0.2.0",
 		"@playwright/test": "^1.64.1",
+		"starlight-links-validator": "^0.27.0",
 		"typescript": "^7.1.0-dev.20261014.1",
 		"vite-plus": "^1.2.0"
 	},
