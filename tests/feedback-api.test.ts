@@ -39,9 +39,7 @@ describe('POST /api/feedback', () => {
 
 		expect(res.status).toBe(201);
 		const [url, init] = github.calls()[0]!;
-		expect(url).toBe(
-			'https://api.github.com/repos/arma-reforger-competitive/posibnyk/issues',
-		);
+		expect(url).toBe('https://api.github.com/repos/arma-reforger-competitive/posibnyk/issues');
 		expect(init.method).toBe('POST');
 		expect(github.sentIssue()).toEqual({
 			title: '[Відгук] FTL: FTL веде бій у відділеннях 4-5',
