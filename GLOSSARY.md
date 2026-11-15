@@ -24,12 +24,22 @@ _Avoid_: Mod, scenario
 
 ## Roles
 
-**CMD**:
-The side commander. A separate player who keeps all squads on one plan and does not lead a squad.
-_Avoid_: КС, командир сторони (as the main term)
+Role names and acronyms follow the Bellum Field Manual. The full list of acronyms is on the guide page `dovidka/skorochennia.md`.
+
+**PL**:
+The platoon leader. A separate player who keeps all squads of the side on one plan and does not lead a squad.
+_Avoid_: CMD, PC, КС, командир сторони
+
+**PSG**:
+The platoon sergeant. The PL's deputy, who takes command when the PL is gone.
+_Avoid_: Deputy, заступник CMD
+
+**WSL**:
+The weapons squad leader. Leads the weapons squad: the machine gun and anti-tank crews of the side.
+_Avoid_: Support element leader, група підтримки
 
 **SL**:
-The squad leader. Leads one squad and is its link to CMD and to the next squads.
+The squad leader. Leads one squad and is its link to the PL and to the next squads.
 _Avoid_: Офіцер, officer
 
 **FTL**:
