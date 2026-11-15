@@ -6,13 +6,59 @@ A Ukrainian-language project about team-based milsim play: roles, communication,
 
 **Спільнота** (Community):
 The open group of players around the project. A player joins by entering the Discord; there is no application, test, or rank.
-_Avoid_: Клан, clan, unit
+_Avoid_: Unit
 
 **Core group**:
 The players who play regularly and help teach others. It describes activity, not a title or a rank.
 _Avoid_: Members, officers, staff
 
+**Clan** (Клан):
+A small group of players, often about 5, who come to the Community and its Events together. A Clan is part of the Community, not the Community itself.
+_Avoid_: Special group, cell
+
+**Clan rep** (Представник клану):
+The one player who speaks for a Clan and is responsible for its players.
+_Avoid_: Clan leader, лідер клану
+
+## Rules and advice
+
+**Rule** (Правило):
+A part of the guide that every player must follow. Only the owner changes it.
+_Avoid_: Вимога, requirement
+
+**Advice** (Порада):
+A part of the guide that shows the direction to grow. A player may act differently when there is a reason, and players propose changes to it.
+_Avoid_: Рекомендація, recommendation
+
+**Line**:
+A Rule that the owner keeps in every case, even when players want to play differently. The Lines say what the project will not become.
+_Avoid_: Value, principle
+
+**Mistake**:
+A broken Rule when the player does not know the Rule or cannot follow it yet. The answer is to teach the player.
+_Avoid_: Порушення, violation
+
+**Warning** (Попередження):
+The admin's written answer to a Mistake. Warnings are counted, and repeated Warnings lead to a talk and then to a ban.
+_Avoid_: Strike, страйк
+
+**Harm**:
+An act made on purpose against the project or its players, such as insults, trolling, starting fights, or support for Russia. The admin removes the player at once.
+_Avoid_: Токсичність, toxicity
+
 ## Play
+
+**Milsim**:
+Team play built on chosen parts of military doctrine: fixed roles, a plan, and coordination. It keeps a balance between realism and the joy of the game, and it is not a strict copy of an army.
+_Avoid_: Hardcore, хардкор
+
+**Coordination**:
+Talk between players and Elements that helps the task: the situation, movement, advice, or a request for help. It is never Flood, even when there is a lot of it.
+_Avoid_: Флуд (for this kind of talk)
+
+**Flood**:
+Talk on the radio that does not help the task: daily life, arguments, shouting, or feelings about the game.
+_Avoid_: Спам
 
 **TvT event**:
 A planned team-versus-team match between two sides of real players.
@@ -25,6 +71,10 @@ _Avoid_: Mod, scenario
 ## Roles
 
 Role names and acronyms follow the Bellum Field Manual. The full list of acronyms is on the guide page `dovidka/skorochennia.md`.
+
+**Leader**:
+A player in a Leader role: the PL, the PSG, an SL, or the WSL. A Leader is responsible for the players they lead, keeps learning, and teaches players from any squad.
+_Avoid_: Commander, officer
 
 **PL**:
 The platoon leader. A separate player who keeps all squads of the side on one plan and does not lead a squad.
