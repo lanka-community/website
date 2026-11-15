@@ -18,7 +18,7 @@ sidebar:
 | Новачок                       | [Стрілець](/roli/rifleman/) і [Структура сторони](/struktura/viddilennia/) — 5 хвилин |
 | FTL (командир вогневої групи) | [FTL](/roli/ftl/) + обидва [фокуси](/fokusy/sl-ne-na-vistri/)                         |
 | SL (командир відділення)      | Усе, особливо [SL](/roli/sl/), [80/20](/fokusy/80-20/) і [AAR](/pidhotovka/aar/)      |
-| CMD (командир сторони)        | Усе, особливо [CMD](/roli/cmd/) і [Шаблон страти](/pidhotovka/shablon-straty/)        |
+| PL (командир взводу)          | Усе, особливо [PL](/roli/pl/) і [Шаблон страти](/pidhotovka/shablon-straty/)          |
 
 ## Як цей посібник змінюється
 
