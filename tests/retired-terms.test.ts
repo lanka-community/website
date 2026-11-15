@@ -13,9 +13,11 @@ const RETIRED: [term: string, use: string, pattern: RegExp][] = [
 	['Офіцер', 'SL', wordStart('офіцер')],
 	['Сержант', 'FTL', wordStart('сержант')],
 	['Солдат', 'стрілець', wordStart('солдат')],
-	['КС', 'CMD', wholeWord('КС')],
+	['КС', 'PL', wholeWord('КС')],
 	['TL', 'FTL', wholeWord('TL[0-9]?')],
 	['рада доктрини', 'the feedback button', wordStart('рад\\p{L}* доктрин')],
+	['CMD', 'PL', wholeWord('CMD')],
+	['група підтримки', 'відділення підтримки', wordStart('груп\\p{L}* підтримки')],
 ];
 
 const pages = readdirSync(DOCS, { recursive: true, encoding: 'utf8' })
