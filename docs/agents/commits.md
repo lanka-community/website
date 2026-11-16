@@ -1,6 +1,6 @@
 # Commits
 
-The shared rules are in `~/www/home/docs/agents/commits.md`. This file adds what is different in `posibnyk`.
+The shared rules are in `~/www/home/docs/agents/commits.md`. This file adds what is different in `website`.
 
 The guide's version (`v1.0`, `v1.1`, …) follows [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html), and the commit type decides the bump.
 
