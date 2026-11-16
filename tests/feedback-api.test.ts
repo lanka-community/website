@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from 'vite-plus/test';
 import { POST } from '../src/pages/api/feedback';
 
-const ORIGIN = 'https://posibnyk.example';
+const ORIGIN = 'https://website.example';
 
 const VALID = {
 	page: '/roli/ftl/',
@@ -39,13 +39,13 @@ describe('POST /api/feedback', () => {
 
 		expect(res.status).toBe(201);
 		const [url, init] = github.calls()[0]!;
-		expect(url).toBe('https://api.github.com/repos/arma-reforger-competitive/posibnyk/issues');
+		expect(url).toBe('https://api.github.com/repos/lanka-community/website/issues');
 		expect(init.method).toBe('POST');
 		expect(github.sentIssue()).toEqual({
 			title: '[Відгук] FTL: FTL веде бій у відділеннях 4-5',
 			labels: ['feedback', 'needs-triage'],
 			body: [
-				'**Сторінка:** [FTL](https://posibnyk.example/roli/ftl/)',
+				'**Сторінка:** [FTL](https://website.example/roli/ftl/)',
 				'**Розділ:** Обовʼязки',
 				'**Було:**\n> FTL веде бій',
 				'**Має бути:**\n> FTL веде бій у відділеннях 4-5',
