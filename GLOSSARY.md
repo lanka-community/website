@@ -30,7 +30,7 @@ _Avoid_: Вимога, requirement
 A part of the guide that shows the direction to grow. A player may act differently when there is a reason, and players propose changes to it.
 _Avoid_: Рекомендація, recommendation
 
-**Line**:
+**Line** (Червона лінія):
 A Rule that the owner keeps in every case, even when players want to play differently. The Lines say what the project will not become.
 _Avoid_: Value, principle
 
