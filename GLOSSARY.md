@@ -1,6 +1,6 @@
-# Milsim guide
+# Ланка (Lanka)
 
-A Ukrainian-language project about team-based milsim play: roles, communication, and planning, with an explanation of why each practice works.
+A Ukrainian-language project about Coordination in team play: roles, communication, and planning, with an explanation of why each practice works.
 
 ## Community
 
@@ -48,13 +48,9 @@ _Avoid_: Токсичність, toxicity
 
 ## Play
 
-**Milsim**:
-Team play built on chosen parts of military doctrine: fixed roles, a plan, and coordination. It keeps a balance between realism and the joy of the game, and it is not a strict copy of an army.
-_Avoid_: Hardcore, хардкор
-
-**Coordination**:
-Talk between players and Elements that helps the task: the situation, movement, advice, or a request for help. It is never Flood, even when there is a lot of it.
-_Avoid_: Флуд (for this kind of talk)
+**Coordination** (Координація):
+How the platoon acts as one: fixed roles, a shared plan, and talk that helps the task. It is the project's word for its play style. It takes chosen parts of military doctrine, keeps a balance between realism and the joy of the game, and is not a strict copy of an army. On the radio, Coordination is talk about the situation, movement, advice, or a request for help. It is never Flood, even when there is a lot of it.
+_Avoid_: Milsim, мілсім, hardcore, хардкор, флуд (for talk that helps the task)
 
 **Flood**:
 Talk on the radio that does not help the task: daily life, arguments, shouting, or feelings about the game.
