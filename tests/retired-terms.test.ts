@@ -9,7 +9,6 @@ const wholeWord = (word: string) => new RegExp(`(?<![\\p{L}\\p{N}])${word}(?![\\
 
 const RETIRED: [term: string, use: string, pattern: RegExp][] = [
 	['Aegis', 'nothing', wordStart('aegis')],
-	['клан', 'спільнота', wordStart('клан')],
 	['Офіцер', 'SL', wordStart('офіцер')],
 	['Сержант', 'FTL', wordStart('сержант')],
 	['Солдат', 'стрілець', wordStart('солдат')],
