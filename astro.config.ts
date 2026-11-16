@@ -13,7 +13,7 @@ export default defineConfig({
 	},
 	integrations: [
 		starlight({
-			title: 'Польовий посібник',
+			title: 'Ланка',
 			plugins: [starlightThemeRapide(), starlightLinksValidator()],
 			customCss: ['./src/styles/theme.css'],
 			components: {
@@ -25,7 +25,7 @@ export default defineConfig({
 			},
 			lastUpdated: true,
 			sidebar: [
-				{ label: 'Вступ', slug: 'index' },
+				{ label: 'Про Ланку', slug: 'index' },
 				{ label: 'Структура', items: [{ autogenerate: { directory: 'struktura' } }] },
 				{ label: 'Ролі', items: [{ autogenerate: { directory: 'roli' } }] },
 				{ label: 'Фокуси', items: [{ autogenerate: { directory: 'fokusy' } }] },
