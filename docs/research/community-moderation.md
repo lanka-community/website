@@ -3,6 +3,7 @@
 Date of research: 2026-11-15.
 
 How to read this file:
+
 - "Verified" means I opened the page and checked the text.
 - "Search snippet" means I saw the claim in search results, but could not open the full page.
 - "Not verified" means I could not confirm the claim from a source.
@@ -137,15 +138,16 @@ Why this is the best choice: The evidence supports steps for repeat cases and sh
 
 ## 3. How Arma, Squad and milsim communities handle this
 
-| Community | Toxicity rule | Admin discretion | Bans and evidence | Appeals | Source |
-|---|---|---|---|---|---|
-| Integrity Gaming (Arma) | Targeted toxic or racist language not tolerated; plain profanity alone is not a violation | "admins have final discretion" | Immediate removal or ban for severe conduct | Conflict Resolution portal; no appeals on Discord | [Rules](https://integritygaming.org/arma/rules/) (verified) |
-| 7th Cavalry (Arma Reforger) | "No disrespect towards other players or admins"; racist remarks get instant ban | Camping and other rules at admin discretion | Strike or warning for most rules | Not described | [Rules](https://wiki.7cav.us/wiki/Arma_Reforger_Rules_of_Engagement) (verified) |
-| Squad (Offworld licence rules) | Official CoC "does not tolerate any level of toxicity" | Servers set appeal outcome; actions must be justified and proportional | Bans need reason and evidence | Servers must offer an appeal route | [Licence policy](https://www.joinsquad.com/server-licensing-and-administration-policies) (verified) |
-| ShackTac (Arma 3) | "No Bullshit" mentality; bad attitude can lead to removal | Not verified | Not verified | Not verified | [Fan wiki](https://shacktac.fandom.com/wiki/Disclaimer) (fan wiki, not endorsed by ShackTac) |
-| Bellum (game, not an Arma group) | No rules page found on the public site | Not verified | Not verified | Not verified | [playbellum.com](https://playbellum.com) (verified; no rules on site; rules may be on Discord or Reddit, not checked) |
+| Community                        | Toxicity rule                                                                             | Admin discretion                                                       | Bans and evidence                           | Appeals                                           | Source                                                                                                                |
+| -------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Integrity Gaming (Arma)          | Targeted toxic or racist language not tolerated; plain profanity alone is not a violation | "admins have final discretion"                                         | Immediate removal or ban for severe conduct | Conflict Resolution portal; no appeals on Discord | [Rules](https://integritygaming.org/arma/rules/) (verified)                                                           |
+| 7th Cavalry (Arma Reforger)      | "No disrespect towards other players or admins"; racist remarks get instant ban           | Camping and other rules at admin discretion                            | Strike or warning for most rules            | Not described                                     | [Rules](https://wiki.7cav.us/wiki/Arma_Reforger_Rules_of_Engagement) (verified)                                       |
+| Squad (Offworld licence rules)   | Official CoC "does not tolerate any level of toxicity"                                    | Servers set appeal outcome; actions must be justified and proportional | Bans need reason and evidence               | Servers must offer an appeal route                | [Licence policy](https://www.joinsquad.com/server-licensing-and-administration-policies) (verified)                   |
+| ShackTac (Arma 3)                | "No Bullshit" mentality; bad attitude can lead to removal                                 | Not verified                                                           | Not verified                                | Not verified                                      | [Fan wiki](https://shacktac.fandom.com/wiki/Disclaimer) (fan wiki, not endorsed by ShackTac)                          |
+| Bellum (game, not an Arma group) | No rules page found on the public site                                                    | Not verified                                                           | Not verified                                | Not verified                                      | [playbellum.com](https://playbellum.com) (verified; no rules on site; rules may be on Discord or Reddit, not checked) |
 
 Notes:
+
 - Arma King of the Hill servers say trolling or griefing can bring a permanent ban at admin discretion. Source: [KoTH rules, search snippet](https://armakoth.com/rules.html) (not verified in full).
 - BigD says ban or kick complaints must go to a ticket, not to admins in game or in private. Source: [BigD Arma 3 page, search snippet](https://www.bigd.com.au/games/arma3/) (not verified in full).
 - The search did not find Bellum's own TvT or conduct rules. This is not verified.
@@ -153,6 +155,7 @@ Notes:
 ## 4. Telling honest mistakes from bad intent
 
 Findings from the sources:
+
 - Riot's research says most toxicity comes from people having a bad day. Source: [Scientific American](https://www.scientificamerican.com/article/can-a-video-game-company-tame-toxic-behavior/) (verified).
 - Cheng and colleagues say context and mood drive trolling. Source: [Cheng et al.](https://arxiv.org/abs/1702.01119) (verified abstract). This suggests that a first offence in a bad moment may differ from a planned attack.
 - Integrity Gaming separates plain profanity (not a violation) from targeted abuse (a violation). Source: [Integrity Gaming rules](https://integritygaming.org/arma/rules/) (verified).
@@ -170,12 +173,14 @@ Gap: No source found tests how well a community separates honest mistakes from p
 - Squad licence rules require evidence before a ban is shared outside the server. Source: [Offworld licence policy](https://www.joinsquad.com/server-licensing-and-administration-policies) (verified).
 
 Political and wartime cases:
+
 - The Ukrainian Esports Federation (UESF) banned players for playing with Russians in official matches. It called the deliberate choice an ethical violation. Source: [Dust2 news report](https://www.dust2.us/news/75443/ukrainian-esports-federation-bans-s1mple-zont1x-12-ukrainian-players-for-fraternizing-with-russians) (news report, not verified against the UESF rules text).
 - No gaming community rule about pro-Russian players, Russian propaganda memes or play with Russian communities was found. This is not verified. The owner's own policy on this point is not covered by any source here.
 
 ## Sources
 
 Primary or verified:
+
 - Cox, Arnold and Villamayor-Tomas (2010), Ecology and Society: https://www.ecologyandsociety.org/vol15/iss4/art38/main.html
 - Integrity Gaming Arma rules: https://integritygaming.org/arma/rules/
 - 7th Cavalry Arma Reforger rules: https://wiki.7cav.us/wiki/Arma_Reforger_Rules_of_Engagement
@@ -187,6 +192,7 @@ Primary or verified:
 - Playbellum community page: https://playbellum.com
 
 Secondary or search snippet (not fully verified):
+
 - Scientific American on Riot's research (2016, reprint of Nature feature): https://www.scientificamerican.com/article/can-a-video-game-company-tame-toxic-behavior/
 - Matias (2019), PNAS: https://www.pnas.org/doi/10.1073/pnas.1813486116
 - Jhaver, Bruckman and Gilbert (2019), CSCW: https://dl.acm.org/doi/pdf/10.1145/3359252
@@ -203,6 +209,7 @@ Secondary or search snippet (not fully verified):
 - League of Legends forum thread on reform cards (player forum): http://forums.euw.leagueoflegends.com/board/showthread.php?t=2022724
 
 Could not open (returned error or login):
+
 - Nature original, Riot article: https://www.nature.com/articles/531142a
 - PNAS full text (returned 403 on fetch)
 - ACM full text (returned 403 on fetch)
