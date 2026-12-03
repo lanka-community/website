@@ -5,7 +5,7 @@ import starlightThemeRapide from 'starlight-theme-rapide';
 import starlightLinksValidator from 'starlight-links-validator';
 
 export default defineConfig({
-	adapter: vercel(),
+	adapter: vercel({ webAnalytics: { enabled: true } }),
 	env: {
 		schema: {
 			GITHUB_FEEDBACK_TOKEN: envField.string({ context: 'server', access: 'secret' }),
