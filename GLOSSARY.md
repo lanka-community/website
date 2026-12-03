@@ -60,6 +60,46 @@ _Avoid_: Спам
 A planned team-versus-team match between two sides of real players.
 _Avoid_: One Life event, one-life TvT
 
+**Lesson** (Урок):
+The written plan of one topic: what players learn, why it works, and how they practise it. One Lesson can be practised in many Drills.
+_Avoid_: Drill, тренування (for the written plan)
+
+**Drill** (Тренування):
+One meeting in the game where players practise one or more Lessons.
+_Avoid_: Lesson, урок (for the meeting)
+
+**Command** (Команда):
+The fixed words a Leader says to start an action, such as a formation or a stop. Every Command is a Rule, so every player hears the same words for the same action.
+_Avoid_: Order, наказ
+
+**Check** (Перевірка):
+The test at the end of a Drill that shows whether the group has learned a Lesson. A Lesson is done when the group passes its Check in two Drills in a row.
+_Avoid_: Exam, екзамен
+
+**Drill log** (Журнал тренування):
+The short record of one Drill: the date, the map, the players, the Lesson, the Check result, the mistakes, and what to change in the Lesson.
+_Avoid_: AAR (the AAR is the talk; the Drill log is the record)
+
+**Instructor** (Інструктор):
+The player who runs a Drill: explains the Lesson, watches the group, and says what to fix. The Instructor can also walk in the formation and learn with the group.
+_Avoid_: Teacher, вчитель
+
+**File** (Файл):
+A formation where the players walk in one line, one behind the other. It is for dense forest and low visibility, and for march when no enemy is near.
+_Avoid_: Column, колона
+
+**Wedge** (Клин):
+The universal fireteam formation in a V shape: the MG on the left, the grenadier and the rifleman on the right. All players can shoot to the front at once.
+_Avoid_: Universal formation, стандартна ходьба
+
+**Line** (Лінія):
+A formation where the players walk side by side, wide apart. It is for open ground where players can see each other.
+_Avoid_: File (for side by side)
+
+**Bounding** (Баунсінг):
+Movement in two groups: one group moves to the next cover while the other group stops and watches.
+_Avoid_: Перебіжки
+
 **Game mode**:
 The project's own Arma Reforger TvT game mode, modelled on how Bellum plays.
 _Avoid_: Mod, scenario
