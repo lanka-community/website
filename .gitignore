@@ -30,3 +30,8 @@ pnpm-debug.log*
 test-results/
 playwright-report/
 .claude/worktrees/
+
+# Python tools: the uv environment and the unpacked game pictures (Bohemia's files)
+tools/.venv/
+tools/images/game/
+__pycache__/
