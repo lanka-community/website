@@ -45,7 +45,7 @@ test.describe('selection button', () => {
 	test('offers an edit for selected article text and prefills the form with it', async ({
 		page,
 	}) => {
-		await page.goto('/fokusy/80-20/');
+		await page.goto('/pryntsypy/80-20/');
 
 		await dragSelect(page, 'Часто SL грають як стрільці з рацією');
 		await pin(page).click();
@@ -59,13 +59,13 @@ test.describe('selection button', () => {
 	test('appears for a selection across several paragraphs', async ({ page }) => {
 		await page.goto('/');
 
-		await dragSelect(page, 'Це не збірка правил', 'Посібник дає спільну мову');
+		await dragSelect(page, 'Цей посібник вчить грати', 'Більшість проєктів та ігор');
 
 		await expect(pin(page)).toBeVisible();
 	});
 
 	test('stays hidden for text outside the article', async ({ page }) => {
-		await page.goto('/fokusy/80-20/');
+		await page.goto('/pryntsypy/80-20/');
 
 		await dragSelect(page, page.locator('starlight-toc h2'));
 		await page.waitForTimeout(400);
@@ -74,11 +74,11 @@ test.describe('selection button', () => {
 	});
 
 	test('disappears when the selection is cleared', async ({ page }) => {
-		await page.goto('/fokusy/80-20/');
+		await page.goto('/pryntsypy/80-20/');
 		await dragSelect(page, 'Часто SL грають як стрільці з рацією');
 		await expect(pin(page)).toBeVisible();
 
-		await page.getByRole('heading', { name: 'Фокус 2: 80/20' }).click();
+		await page.getByRole('heading', { name: '80/20' }).click();
 
 		await expect(pin(page)).toBeHidden();
 	});
@@ -86,7 +86,7 @@ test.describe('selection button', () => {
 
 test.describe('feedback form', () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto('/fokusy/80-20/');
+		await page.goto('/pryntsypy/80-20/');
 		await page.getByRole('button', { name: 'Запропонувати правку' }).first().click();
 		await expect(form(page)).toBeVisible();
 	});
@@ -134,8 +134,8 @@ test.describe('feedback form', () => {
 		await expect(toast(page)).toHaveText('Дякуємо! Правку передано редакторам.');
 		await expectTopRight(page);
 		expect(await isOpen(page)).toBe(false);
-		expect(sent?.get('page')).toBe('/fokusy/80-20/');
-		expect(sent?.get('pageTitle')).toBe('Фокус 2: 80/20');
+		expect(sent?.get('page')).toBe('/pryntsypy/80-20/');
+		expect(sent?.get('pageTitle')).toBe('80/20');
 		expect(sent?.get('to')).toBe('Новий текст');
 	});
 

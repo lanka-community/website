@@ -13,7 +13,7 @@ export default defineConfig({
 	},
 	integrations: [
 		starlight({
-			title: 'Ланка',
+			title: 'Ланка — посібник',
 			plugins: [starlightThemeRapide(), starlightLinksValidator()],
 			customCss: ['./src/styles/theme.css'],
 			components: {
@@ -25,15 +25,20 @@ export default defineConfig({
 			},
 			lastUpdated: true,
 			sidebar: [
-				{ label: 'Про Ланку', slug: 'index' },
-				{ label: 'Структура', items: [{ autogenerate: { directory: 'struktura' } }] },
+				{
+					label: 'Почати тут',
+					items: [
+						{ label: 'Що це за посібник', slug: 'index' },
+						{ autogenerate: { directory: 'pochatok' } },
+					],
+				},
+				{ label: 'Основи для всіх', items: [{ autogenerate: { directory: 'osnovy' } }] },
 				{ label: 'Ролі', items: [{ autogenerate: { directory: 'roli' } }] },
-				{ label: 'Фокуси', items: [{ autogenerate: { directory: 'fokusy' } }] },
-				{ label: 'Підготовка', items: [{ autogenerate: { directory: 'pidhotovka' } }] },
-				{ label: 'Рівні загрози', slug: 'rivni-zahrozy' },
-				{ label: 'Навчання', items: [{ autogenerate: { directory: 'navchannia' } }] },
+				{ label: 'Уроки', items: [{ autogenerate: { directory: 'uroky' } }] },
+				{ label: 'Тренування', items: [{ autogenerate: { directory: 'trenuvannia' } }] },
+				{ label: 'Принципи командира', items: [{ autogenerate: { directory: 'pryntsypy' } }] },
+				{ label: 'Планування', items: [{ autogenerate: { directory: 'planuvannia' } }] },
 				{ label: 'Довідка', items: [{ autogenerate: { directory: 'dovidka' } }] },
-				{ label: 'Що змінилось', slug: 'zminy' },
 			],
 		}),
 	],

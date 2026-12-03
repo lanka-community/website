@@ -25,10 +25,10 @@ A change is breaking when players must change how they already play: a rule reve
 
 ## Scope
 
-The content folder that changed (`struktura`, `roli`, `fokusy`, `pidhotovka`, `zminy`) or `site` for Starlight config and layout.
+The content folder that changed (`pochatok`, `osnovy`, `roli`, `uroky`, `trenuvannia`, `pryntsypy`, `planuvannia`, `dovidka`) or `site` for Starlight config and layout.
 
 The description says the effect on the reader, not the edit: `fix(roli): make the FTL lead the fight in 4-5 squads`, not `fix(roli): update ftl.md`. A body explains when the change comes from an AAR.
 
 ## Changelog
 
-`src/content/docs/zminy.md` is for players; the commit message is for maintainers. Every `feat`, `fix` and breaking change that reaches a release gets a row there, written per role in Ukrainian, with no SHA or commit subject. The format lives in `README.md`.
+`src/content/docs/dovidka/zminy.md` is for players; the commit message is for maintainers. Every `feat`, `fix` and breaking change that reaches a release gets a row there, written per role in Ukrainian, with no SHA or commit subject. The format lives in `README.md`.
