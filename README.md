@@ -33,7 +33,7 @@ Push у `main` автоматично деплоїть сайт на Vercel (`.g
 ```
 src/content/docs/
 ├── index.md                     Про Ланку: місія, як граємо, червоні лінії, з чого почати
-├── struktura/viddilennia.md     4 ролі, будова відділення, наступність, загальна хвиля
+├── struktura/viddilennia.md     4 ролі, групи Alpha і Bravo для 3–9 гравців, наступність, загальна хвиля
 ├── roli/
 │   ├── pl.md                    PL
 │   ├── sl.md                    SL
