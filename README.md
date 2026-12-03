@@ -50,7 +50,8 @@ src/content/docs/
 │   └── aar.md                   Розбір після гри
 ├── rivni-zahrozy.md             Рівні загрози: три рівні і що робимо на кожному
 ├── navchannia/
-│   └── urok-1-kolona.md         Урок 1: колона і дві зупинки
+│   ├── urok-1-kolona.md         Урок 1: колона і дві зупинки
+│   └── urok-2-klyn.md           Урок 2: клин
 └── zminy.md                     Що змінилось
 
 tools/

@@ -16,6 +16,7 @@ The guide's images are drawn by Python scripts in `tools/images/` from the game'
 | Script       | Makes                                           |
 | ------------ | ----------------------------------------------- |
 | `lesson1.py` | `src/assets/navchannia/urok-1-*.png` (a folder) |
+| `lesson2.py` | `src/assets/navchannia/urok-2-*.png` (a folder) |
 | `rivni.py`   | `src/assets/rivni-zahrozy.png`                  |
 | `squad.py`   | `src/assets/struktura/viddilennia.png`          |
 
@@ -23,6 +24,7 @@ A new lesson gets its own script, `lesson<N>.py`, built from the same parts:
 
 - `sprite.soldier()`: the top-down soldier, cut from the game's line formation picture.
 - `team.py`: SL yellow, Alpha red, Bravo blue, and the leader labels «SL», «FTL A», «FTL B». Every image uses these colours.
+- `symbols.py`: the game's map symbols for an enemy (the yellow "unknown" and the red enemy).
 - `fonts.py`: `text()` draws a label in the site fonts and picks the font file per letter (Cyrillic and Latin letters are in different files).
 
 A game picture that a new script needs goes into `NEEDED` in `game.py`; the script opens it with `game.picture(name)`. Then run `pnpm images:unpack` again.

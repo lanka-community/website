@@ -28,6 +28,12 @@ def test_lesson1(tmp_path, name):
     same_pixels(tmp_path / f'urok-1-{name}.png', os.path.join(ASSETS, 'navchannia', f'urok-1-{name}.png'))
 
 
+@pytest.mark.parametrize('name', ['klyn', 'viddilennia', 'perehid', 'pomylka'])
+def test_lesson2(tmp_path, name):
+    run('lesson2.py', str(tmp_path))
+    same_pixels(tmp_path / f'urok-2-{name}.png', os.path.join(ASSETS, 'navchannia', f'urok-2-{name}.png'))
+
+
 def test_rivni(tmp_path):
     run('rivni.py', str(tmp_path / 'rivni.png'))
     same_pixels(tmp_path / 'rivni.png', os.path.join(ASSETS, 'rivni-zahrozy.png'))
