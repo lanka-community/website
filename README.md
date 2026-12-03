@@ -51,7 +51,8 @@ src/content/docs/
 ├── rivni-zahrozy.md             Рівні загрози: три рівні і що робимо на кожному
 ├── navchannia/
 │   ├── urok-1-kolona.md         Урок 1: колона і дві зупинки
-│   └── urok-2-klyn.md           Урок 2: клин
+│   ├── urok-2-klyn.md           Урок 2: клин
+│   └── urok-3-baunsing.md       Урок 3: баунсінг
 └── zminy.md                     Що змінилось
 
 tools/

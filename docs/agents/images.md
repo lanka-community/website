@@ -17,6 +17,7 @@ The guide's images are drawn by Python scripts in `tools/images/` from the game'
 | ------------ | ----------------------------------------------- |
 | `lesson1.py` | `src/assets/navchannia/urok-1-*.png` (a folder) |
 | `lesson2.py` | `src/assets/navchannia/urok-2-*.png` (a folder) |
+| `lesson3.py` | `src/assets/navchannia/urok-3-*.png` (a folder) |
 | `rivni.py`   | `src/assets/rivni-zahrozy.png`                  |
 | `squad.py`   | `src/assets/struktura/viddilennia.png`          |
 
