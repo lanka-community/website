@@ -18,6 +18,7 @@ const RETIRED: [term: string, use: string, pattern: RegExp][] = [
 	['CMD', 'PL', wholeWord('CMD')],
 	['група підтримки', 'відділення підтримки', wordStart('груп\\p{L}* підтримки')],
 	['мілсім', 'координація', wordStart('мілсім')],
+	['файл', 'колона', wordStart('файл')],
 ];
 
 const pages = readdirSync(DOCS, { recursive: true, encoding: 'utf8' })
