@@ -1,0 +1,24 @@
+# The Python tools of the guide: image scripts (tools/images) and the transcribe command
+# (tools/transcribe). Run them through the pnpm scripts: uv makes tools/.venv with this Python.
+[project]
+name = "lanka-tools"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+	"pillow",
+	"numpy",
+	"lz4",
+	"faster-whisper",
+	# av 19 removed the metadata_errors argument that faster-whisper passes to av.open().
+	"av<19",
+	# The CUDA libraries that faster-whisper needs on the GPU, from pip, so no system install.
+	"nvidia-cublas-cu12",
+	"nvidia-cudnn-cu12==9.*",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+required-environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]

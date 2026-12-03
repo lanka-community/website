@@ -11,7 +11,11 @@
 		"check": "vp check && astro sync && tsc --noEmit --runExternalCode",
 		"fmt": "vp fmt",
 		"test": "vp test run",
-		"test:e2e": "playwright test"
+		"test:e2e": "playwright test",
+		"py": "uv run --project tools python -I",
+		"images:unpack": "pnpm py tools/images/unpack.py",
+		"transcribe": "pnpm py tools/transcribe/transcribe.py",
+		"test:tools": "pnpm py -m pytest tools/tests"
 	},
 	"dependencies": {
 		"@astrojs/starlight": "^0.42.6",
