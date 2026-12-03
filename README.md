@@ -10,6 +10,8 @@ pnpm run fmt      # відформатувати файли (Vite+, oxfmt)
 pnpm run check    # форматування і лінт (Vite+), перевірка типів (tsc)
 ```
 
+Python-інструменти в `tools/` (потрібен `uv`): `pnpm images:unpack`, `pnpm transcribe`, `pnpm test:tools`. Як ними користуватись: `docs/agents/images.md` і `docs/agents/transcripts.md`.
+
 Конфіг Vite+ — `vite.config.ts`. Сайт збирає Astro, Vite+ відповідає лише за форматування і лінт. CI перед деплоєм запускає `pnpm run check`.
 
 Push у `main` автоматично деплоїть сайт на Vercel (`.github/workflows/deploy.yml`).
@@ -50,6 +52,11 @@ src/content/docs/
 ├── navchannia/
 │   └── urok-1-kolona.md         Урок 1: колона і дві зупинки
 └── zminy.md                     Що змінилось
+
+tools/
+├── images/                      Скрипти, що малюють схеми посібника з картинок гри
+├── transcribe/                  Транскрипт запису розмови (Whisper)
+└── tests/                       Тести інструментів
 ```
 
 Порядок сторінок у меню задає `sidebar.order` у фронтматері, групи меню — `astro.config.ts`.
