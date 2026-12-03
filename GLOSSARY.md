@@ -133,8 +133,16 @@ The squad leader. Leads one squad and is its link to the PL and to the next squa
 _Avoid_: Офіцер, officer
 
 **FTL**:
-The fireteam leader. Leads one fireteam inside a squad and takes command of the squad when the SL is gone.
-_Avoid_: Сержант, TL, sergeant
+The fireteam leader. Leads one fireteam inside a squad and takes command of the squad when the SL is gone. FTL A leads Alpha, FTL B leads Bravo. The player who chose the FTL role in the game is FTL; when nobody chose it, the SL names a player from any role.
+_Avoid_: Сержант, TL, sergeant, FTL1, FTL2
+
+**Alpha**:
+The first fireteam of a squad. Red in every image. A squad of 3–4 players has only Alpha. From 5 players, Alpha gets the extra player when the players do not split evenly.
+_Avoid_: Група 1, first team
+
+**Bravo**:
+The second fireteam of a squad, from 5 players. Blue in every image. In a column it walks behind the SL.
+_Avoid_: Група 2, second team
 
 **Rifleman**:
 A squad member without a leader role. Special roles such as Medic, MG, and AT are riflemen with a special kit.
