@@ -11,6 +11,8 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sprite import soldier
 from fonts import paths, font, text
+import symbols
+from symbols import UNKNOWN
 
 OUT, NODE = sys.argv[1], sys.argv[2]
 OSWALD, ROBOTO = paths(NODE)
@@ -21,8 +23,6 @@ PANEL_W, H = 500, 470
 EYE = (120, 190)             # the player, facing right
 VIEW, HALF = 300, 28         # length and half-angle of the view lines
 MARK = (390, 190)            # center of the enemy symbol
-UNKNOWN = ((249, 210, 103), (109, 85, 44))   # fill, outline: sampled from the game symbol
-ENEMY = ((238, 49, 47), (122, 24, 24))
 
 LEVELS = [
     ('Загроза малоймовірна', 'Знаємо: ворога немає', None),
@@ -42,24 +42,10 @@ def view_lines(d, ox):
                fill=(0, 0, 0, 255), width=LINE_W * SS)
 
 def unknown_symbol(d, ox):
-    """The quatrefoil of the game's "unknown" symbol: four circles around a square."""
-    fill, edge = UNKNOWN
-    cx, cy, r, o = (MARK[0] + ox) * SS, MARK[1] * SS, 30 * SS, 26 * SS
-    centers = [(cx, cy - o), (cx + o, cy), (cx, cy + o), (cx - o, cy)]
-    w = LINE_W * SS
-    for x, y in centers:
-        d.ellipse([x - r - w, y - r - w, x + r + w, y + r + w], fill=edge + (255,))
-    d.rectangle([cx - o, cy - o, cx + o, cy + o], fill=edge + (255,))
-    for x, y in centers:
-        d.ellipse([x - r, y - r, x + r, y + r], fill=fill + (255,))
-    d.rectangle([cx - o, cy - o, cx + o, cy + o], fill=fill + (255,))
+    symbols.unknown(d, (MARK[0] + ox) * SS, MARK[1] * SS, 30 * SS, 26 * SS, LINE_W * SS)
 
 def enemy_symbol(d, ox):
-    fill, edge = ENEMY
-    cx, cy, r = (MARK[0] + ox) * SS, MARK[1] * SS, 62 * SS
-    w = LINE_W * SS
-    d.polygon([(cx, cy - r - w), (cx + r + w, cy), (cx, cy + r + w), (cx - r - w, cy)], fill=edge + (255,))
-    d.polygon([(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)], fill=fill + (255,))
+    symbols.enemy(d, (MARK[0] + ox) * SS, MARK[1] * SS, 62 * SS, LINE_W * SS)
 
 img = Image.new('RGBA', (PANEL_W * 3, H), (255, 255, 255, 255))
 big, d = layer(img)
