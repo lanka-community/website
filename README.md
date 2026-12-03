@@ -46,6 +46,7 @@ src/content/docs/
 ├── pidhotovka/
 │   ├── shablon-straty.md        Шаблон страти
 │   └── aar.md                   Розбір після гри
+├── rivni-zahrozy.md             Рівні загрози: три рівні і що робимо на кожному
 ├── navchannia/
 │   └── urok-1-kolona.md         Урок 1: колона і дві зупинки
 └── zminy.md                     Що змінилось

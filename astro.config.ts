@@ -30,6 +30,7 @@ export default defineConfig({
 				{ label: 'Ролі', items: [{ autogenerate: { directory: 'roli' } }] },
 				{ label: 'Фокуси', items: [{ autogenerate: { directory: 'fokusy' } }] },
 				{ label: 'Підготовка', items: [{ autogenerate: { directory: 'pidhotovka' } }] },
+				{ label: 'Рівні загрози', slug: 'rivni-zahrozy' },
 				{ label: 'Навчання', items: [{ autogenerate: { directory: 'navchannia' } }] },
 				{ label: 'Довідка', items: [{ autogenerate: { directory: 'dovidka' } }] },
 				{ label: 'Що змінилось', slug: 'zminy' },
