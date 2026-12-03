@@ -84,9 +84,9 @@ _Avoid_: AAR (the AAR is the talk; the Drill log is the record)
 The player who runs a Drill: explains the Lesson, watches the group, and says what to fix. The Instructor can also walk in the formation and learn with the group.
 _Avoid_: Teacher, вчитель
 
-**File** (Файл):
-A formation where the players walk in one line, one behind the other. It is for dense forest and low visibility, and for march when no enemy is near.
-_Avoid_: Column, колона
+**Column** (Колона):
+A formation where the players walk in one line, one behind the other. It is for dense forest and low visibility, and for march when no enemy is near. Bellum calls it "File"; Bellum's "Squad Column" (two Wedges one behind the other) is a different formation.
+_Avoid_: File, файл
 
 **Wedge** (Клин):
 The universal fireteam formation in a V shape: the MG on the left, the grenadier and the rifleman on the right. All players can shoot to the front at once.
@@ -94,7 +94,7 @@ _Avoid_: Universal formation, стандартна ходьба
 
 **Line** (Лінія):
 A formation where the players walk side by side, wide apart. It is for open ground where players can see each other.
-_Avoid_: File (for side by side)
+_Avoid_: Column (for side by side)
 
 **Bounding** (Баунсінг):
 Movement in two groups: one group moves to the next cover while the other group stops and watches.

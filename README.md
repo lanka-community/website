@@ -47,7 +47,7 @@ src/content/docs/
 │   ├── shablon-straty.md        Шаблон страти
 │   └── aar.md                   Розбір після гри
 ├── navchannia/
-│   └── urok-1-fail.md           Урок 1: файл і дві зупинки
+│   └── urok-1-kolona.md         Урок 1: колона і дві зупинки
 └── zminy.md                     Що змінилось
 ```
 
