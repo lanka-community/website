@@ -84,8 +84,8 @@ _Avoid_: AAR (the AAR is the talk; the Drill log is the record)
 The player who runs a Drill: explains the Lesson, watches the group, and says what to fix. The Instructor can also walk in the formation and learn with the group.
 _Avoid_: Teacher, вчитель
 
-**Threat level** (Рівень загрози):
-What we know about the enemy here and now, on a scale of three: Threat unlikely (Загроза малоймовірна: we know no enemy is near), Threat possible (Загроза можлива: we do not know), and Threat expected (Загроза очікувана: we know the enemy is here). The levels follow the contact levels of the US Army Ranger Handbook. Every player judges the level alone, and nobody says it on the radio. The SL's Commands set the movement; each player sets speed, sectors, weapon, and radio talk by the level. When in doubt, a player chooses the higher level.
+**Threat zone** (Зона загрози):
+A player's prediction of contact with the enemy, made from the information gathered during the game: map marks, shots in the distance, radio messages, the distance to the target, and the time since the mission started. New information gives a new prediction, so the zone can change at any moment. There are three zones, from low to high: Green zone (Зелена зона: about 99% that no enemy is near), Yellow zone (Жовта зона: we do not know whether contact will come; every case between green and red), and Red zone (Червона зона: about 99% that contact will come, and only the moment is unknown; also when the fight has started). The zones follow the contact levels of the US Army Ranger Handbook. Every player judges the zone alone, and nobody says it on the radio. The SL's Commands set the movement; each player sets speed, sectors, weapon, and radio talk by the zone. When in doubt, a player chooses the higher zone.
 _Avoid_: Фаза, phase (a phase is a step of the mission plan), рівень контакту
 
 **Column** (Колона):

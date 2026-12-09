@@ -9,7 +9,7 @@ sidebar:
 
 | Ти…                           | Прочитай                                                                                                               |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Новачок                       | [Стрілець](/roli/rifleman/), [Структура сторони](/osnovy/struktura/) і [Рівні загрози](/osnovy/rivni-zahrozy/)         |
+| Новачок                       | [Стрілець](/roli/rifleman/), [Структура сторони](/osnovy/struktura/) і [Зони загрози](/osnovy/zony-zahrozy/)           |
 | FTL (командир вогневої групи) | [FTL](/roli/ftl/), [уроки](/uroky/urok-1-kolona/) і обидва [принципи командира](/pryntsypy/sl-ne-na-vistri/)           |
 | SL (командир відділення)      | [SL](/roli/sl/), [80/20](/pryntsypy/80-20/), [SL не на вістрі](/pryntsypy/sl-ne-na-vistri/) і [AAR](/planuvannia/aar/) |
 | PL (командир взводу)          | [PL](/roli/pl/), [Шаблон страти](/planuvannia/shablon-straty/) і [AAR](/planuvannia/aar/)                              |

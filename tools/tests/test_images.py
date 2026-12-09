@@ -34,9 +34,9 @@ def test_lesson2(tmp_path, name):
     same_pixels(tmp_path / f'urok-2-{name}.png', os.path.join(ASSETS, 'navchannia', f'urok-2-{name}.png'))
 
 
-def test_rivni(tmp_path):
-    run('rivni.py', str(tmp_path / 'rivni.png'))
-    same_pixels(tmp_path / 'rivni.png', os.path.join(ASSETS, 'rivni-zahrozy.png'))
+def test_zony(tmp_path):
+    run('zony.py', str(tmp_path / 'zony.png'))
+    same_pixels(tmp_path / 'zony.png', os.path.join(ASSETS, 'zony-zahrozy.png'))
 
 
 def test_squad(tmp_path):
