@@ -1,4 +1,4 @@
-"""Build the Lesson 1 drawings from the game's soldier figure: File, «Стоп», «Коло», the mistake.
+"""Build the Lesson 1 drawings from the game's soldier figure: File, «Стоп», «360», the mistake.
 
 Usage: lesson1.py <out-folder> <fonts-folder>
 <fonts-folder> is the site's node_modules: the labels use the site's own fonts.
@@ -70,7 +70,7 @@ save(draw(canvas(1100, 420), file_row([90, 45, 135, 45, 270], ['down', None, 'up
 save(draw(canvas(1100, 420), file_row([90, 0, 180, 0, 270], ['down', None, 'up', 'down', None]), 150, 38),
      'urok-1-stop.png')
 
-# 3. «Коло»: the SL in the center with no sector, 4 players at 15-20 m (about 300 px), facing out.
+# 3. «360»: the SL in the center with no sector, 4 players at 15-20 m (about 300 px), facing out.
 #    Alpha holds the front and the right, Bravo the back and the left.
 W = 1000; c = W / 2; R = 300
 RING = [(0, ALPHA, 'down'), (90, ALPHA, None), (180, BRAVO, 'up'), (270, BRAVO, None)]
