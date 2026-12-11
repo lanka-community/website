@@ -18,11 +18,11 @@ There is **no issue for Lesson 4 yet**. Do the same as for Lesson 3:
 - **The threat zone table** (`src/content/docs/osnovy/zony-zahrozy.md`): Lesson 3 filled the whole «Червона зона» column. In the Lesson 3 grilling (Q1) the owner chose: "Lesson 3 fills the whole column now; Lesson 4 changes one or two cells (for example «Стрій», maybe «Інтервали»)". The current cells (from PR #27):
   - Техніка руху: Перекати: одна група рухається, друга прикриває
   - Стрій: Дві групи поруч, кожна клином: Alpha ліворуч, Bravo праворуч
-  - Інтервали: 10 м у групі, 20–30 м між групами. Переміщення — до наступного укриття, до 50 м, і група, що прикриває, весь час бачить групу, що рухається
+  - Інтервали: 10 м у групі, 20–30 м між групами. Перекат — до наступного укриття, до 50 м, і група, що прикриває, весь час бачить групу, що рухається
   - Швидкість: Біг гри. Спринт — лише через відкриту місцевість без укриттів
   - Сектори: Уся зброя вперед. Останній гравець групи дивиться у свій бік: Alpha ліворуч, Bravo праворуч
   - Зупинка: «Стоп»
-  - Радіо: FTL кажуть «Готові» і «Рухаємось» одне одному. На «Стоп» кожен FTL доповідає SL
+  - Радіо: FTL кажуть «Криємо» і «Рухаємось» одне одному. На «Стоп» кожен FTL доповідає SL
   - Зброя: Піднята. Група, що прикриває, — за укриттям, на коліні або лежачи
 - The tools work: `pnpm test:tools` passes 17 (on the Lesson 3 branch). The game pictures are in `tools/images/game/` (git ignores them).
 - The talk transcript is at `/mnt/d/Games Video/2026-11-28 13-09-23.txt`. Read a time range with:
