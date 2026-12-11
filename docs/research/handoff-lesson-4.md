@@ -60,7 +60,7 @@ Ask about each one, one at a time. Do not decide them yourself. The order below 
 3. **Layout.** Bellum: Alpha and Bravo side by side, the SL "in a slight trail in the middle". Keep Alpha left and Bravo right (as in Lesson 3)? The order of places inside a team: where are the FTL and the MG?
 4. **Gaps.** The talk: about 50 m between 2 players (00:08:17). Bellum gives none. 10 m as the Wedge, with «Ширше» = 20 m? Or bigger? The full squad at 10 m is about 80 m wide.
 5. **One fireteam** (3–4 players: Alpha only): all in one Line, the SL behind the middle?
-6. **Commands.** Lesson 2 pattern: «Лінією» (stop and form) and «Рух лінією» (form on the move)? Do «Ширше» and «Тісніше» also work in the Line? The switch from the Wedge and from Bounding to the Line, and back.
+6. **Commands.** Lesson 2 pattern: «Лінією» (stop and form) and «Рух лінією» (form on the move)? Do «Ширше» and «Вужче» also work in the Line? The switch from the Wedge and from Bounding to the Line, and back.
 7. **Sectors and weapon.** Everybody to the front? The two end players to the outer sides? At «Стоп»: who reports?
 8. **Speed.** As in the Wedge (jog, no sprint)?
 9. **Threat zone table cells.** Which cells of `zony-zahrozy.md` does Lesson 4 change or add? This depends on Q1 and Q2.
