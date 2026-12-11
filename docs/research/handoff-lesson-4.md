@@ -13,10 +13,10 @@ There is **no issue for Lesson 4 yet**. Do the same as for Lesson 3:
 ## State
 
 - **The manual has a new structure (PR #39, merged).** Each lesson has two pages: a lesson page in `src/content/docs/uroky/` for players, and a training page in `src/content/docs/trenuvannia/` for the instructor. The steps that every training shares are in `trenuvannia/yak-provodyty.md`. The manual names and links no sources: no Bellum quotes, links or chapter numbers on any page.
-- **PR #27 (Lesson 3: Bounding) is open and not merged.** It uses the new structure: `uroky/urok-3-baunsing.md`, `trenuvannia/trenuvannia-3-baunsing.md`, the «Червона зона» column, and no Bellum quotes. Lesson 4 changes the same files (the threat zone table, the changelog, the «Що далі» lines). First check `gh pr view 27 --json state`. If it is merged: make `feat/uroky-lesson-4` from `main`. If it is not merged: ask the owner whether to wait or to branch from `feat/navchannia-lesson-3`.
+- **PR #27 (Lesson 3: Bounding) is open and not merged.** It uses the new structure: `uroky/urok-3-perekaty.md`, `trenuvannia/trenuvannia-3-perekaty.md`, the «Червона зона» column, and no Bellum quotes. Lesson 4 changes the same files (the threat zone table, the changelog, the «Що далі» lines). First check `gh pr view 27 --json state`. If it is merged: make `feat/uroky-lesson-4` from `main`. If it is not merged: ask the owner whether to wait or to branch from `feat/navchannia-lesson-3`.
 - Lessons 1, 2 and 3 end their «Що далі» line with the placeholder `` `[ПОСИЛАННЯ НА УРОК 4]` ``. Lesson 4 replaces it with a link in all three pages.
 - **The threat zone table** (`src/content/docs/osnovy/zony-zahrozy.md`): Lesson 3 filled the whole «Червона зона» column. In the Lesson 3 grilling (Q1) the owner chose: "Lesson 3 fills the whole column now; Lesson 4 changes one or two cells (for example «Стрій», maybe «Інтервали»)". The current cells (from PR #27):
-  - Техніка руху: Баунсінг: одна група рухається, друга прикриває
+  - Техніка руху: Перекати: одна група рухається, друга прикриває
   - Стрій: Дві групи поруч, кожна клином: Alpha ліворуч, Bravo праворуч
   - Інтервали: 10 м у групі, 20–30 м між групами. Переміщення — до наступного укриття, до 50 м, і група, що прикриває, весь час бачить групу, що рухається
   - Швидкість: Біг гри. Спринт — лише через відкриту місцевість без укриттів
@@ -70,7 +70,7 @@ Ask about each one, one at a time. Do not decide them yourself. The order below 
 
 ## How Lesson 3 was built (copy this)
 
-- **The pages:** `src/content/docs/uroky/urok-2-klyn.md` and `src/content/docs/trenuvannia/trenuvannia-2-klyn.md` are the models on `main`. Lesson 3 (`urok-3-baunsing.md`, `trenuvannia-3-baunsing.md`) on the branch `feat/navchannia-lesson-3` is the newest model.
+- **The pages:** `src/content/docs/uroky/urok-2-klyn.md` and `src/content/docs/trenuvannia/trenuvannia-2-klyn.md` are the models on `main`. Lesson 3 (`urok-3-perekaty.md`, `trenuvannia-3-perekaty.md`) on the branch `feat/navchannia-lesson-3` is the newest model.
   - Lesson page `uroky/urok-4-liniia.md`, `sidebar.order: 4`. Parts in order: Зона загрози line, Мета, Чому це працює, Як це виглядає (images), Команди (each in a `:::caution[Правило]` box), an Advice table, Помилка, Тренування (one link to the training page), Що далі.
   - Training page `trenuvannia/trenuvannia-4-liniia.md`, `sidebar.order: 5` (`yak-provodyty.md` = 1, training N = N + 1). Parts: a first line with links to the lesson and to `yak-provodyty.md`, План тренування (map, who, timetable, exercises), Перевірка, Питання для AAR. Do not repeat the Commands or the common steps (Game Master, video, "two trainings in a row"): link to them.
 - **Writing rule from #21 and #26:** every sentence holds a number, a Command, an action, a reason, or a mistake with its fix.

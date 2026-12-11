@@ -50,12 +50,12 @@ src/content/docs/
 ├── uroky/                       Уроки для гравців: мета, схеми, команди, помилки
 │   ├── urok-1-kolona.md         Урок 1: колона і дві зупинки
 │   ├── urok-2-klyn.md           Урок 2: клин
-│   └── urok-3-baunsing.md       Урок 3: баунсінг
+│   └── urok-3-perekaty.md       Урок 3: перекати
 ├── trenuvannia/                 Тренування для інструктора: вправи, перевірка, питання для AAR
 │   ├── yak-provodyty.md         Спільні правила для всіх тренувань
 │   ├── trenuvannia-1-kolona.md  Тренування до уроку 1
 │   ├── trenuvannia-2-klyn.md    Тренування до уроку 2
-│   └── trenuvannia-3-baunsing.md Тренування до уроку 3
+│   └── trenuvannia-3-perekaty.md Тренування до уроку 3
 ├── pryntsypy/                   Принципи командира
 │   ├── sl-ne-na-vistri.md       SL не на вістрі
 │   └── 80-20.md                 80/20

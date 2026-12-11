@@ -109,7 +109,7 @@ def right_of(x0, left_places, right_places):
     """The point x of the right team: TEAM_GAP right of the rightmost player of the left team."""
     return x0 + max(px for px, _ in left_places) + TEAM_GAP - min(px for px, _ in right_places)
 
-# 1. One fireteam in two pairs. «Баунсінг, пара MG прикриває»: the MG pair on the right covers to
+# 1. One fireteam in two pairs. «Перекатами, пара MG прикриває»: the MG pair on the right covers to
 #    the front, its last player looks to the outer side (right). The FTL pair on the left makes
 #    its bound: pale where it was, solid where it is now.
 W, H = 1060, 720; xf = 440; y0 = 440
@@ -120,7 +120,7 @@ ftl = team(xf, y0 - BOUND, PAIR, ALPHA, None, ['FTL A', 'гранатометн�
 mg = team(xm, y0, PAIR, ALPHA, [FRONT, RIGHT], ['MG', 'стрілець'], [(-60, 0), (0, 62)])
 save(draw(img, ftl + mg, ghosts(xf, y0, PAIR, ALPHA)), 'urok-3-pary.png')
 
-# 2. The squad. «Баунсінг, Alpha прикриває»: Alpha on the left covers to the front, its last
+# 2. The squad. «Перекатами, Alpha прикриває»: Alpha on the left covers to the front, its last
 #    player looks to the left. Bravo on the right makes its bound. The SL stays with the covering
 #    team, behind the middle between the two teams, and has no sector.
 W, H = 1460, 960; xa = 320; y0 = 460

@@ -100,7 +100,7 @@ _Avoid_: Universal formation, стандартна ходьба
 A formation where the players walk side by side, wide apart. It is for open ground where players can see each other.
 _Avoid_: Column (for side by side)
 
-**Bounding** (Баунсінг):
+**Bounding** (Перекати):
 Movement in two groups: one group moves to the next cover while the other group stops and watches.
 _Avoid_: Перебіжки
 
