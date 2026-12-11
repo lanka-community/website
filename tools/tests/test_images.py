@@ -34,6 +34,12 @@ def test_lesson2(tmp_path, name):
     same_pixels(tmp_path / f'urok-2-{name}.png', os.path.join(ASSETS, 'navchannia', f'urok-2-{name}.png'))
 
 
+@pytest.mark.parametrize('name', ['pary', 'viddilennia', 'stop', 'pomylka'])
+def test_lesson3(tmp_path, name):
+    run('lesson3.py', str(tmp_path))
+    same_pixels(tmp_path / f'urok-3-{name}.png', os.path.join(ASSETS, 'navchannia', f'urok-3-{name}.png'))
+
+
 def test_zony(tmp_path):
     run('zony.py', str(tmp_path / 'zony.png'))
     same_pixels(tmp_path / 'zony.png', os.path.join(ASSETS, 'zony-zahrozy.png'))
