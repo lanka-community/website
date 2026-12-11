@@ -30,6 +30,10 @@ A new lesson gets its own script, `lesson<N>.py`, built from the same parts:
 
 A game picture that a new script needs goes into `NEEDED` in `game.py`; the script opens it with `game.picture(name)`. Then run `pnpm images:unpack` again.
 
+## Screenshots
+
+A screenshot from our own games shows a real case, such as a mistake. It goes into the lesson's folder in `src/assets/` with a name like the drawings, as WebP: `urok-<N>-<what>.webp`, at most 1920 px wide. No script makes it, so it has no test. Before you add one, check that it shows no player or server names.
+
 ## Check
 
 `pnpm test:tools`: every script must make the same pixels as its image in `src/assets/`. When you change an image on purpose, run the script into `src/assets/` and commit the new image with the script change.
