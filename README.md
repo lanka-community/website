@@ -60,7 +60,7 @@ src/content/docs/
 │   ├── sl-ne-na-vistri.md       SL не на вістрі
 │   └── 80-20.md                 80/20
 ├── planuvannia/
-│   ├── shablon-straty.md        Шаблон страти
+│   ├── shablon-planu.md         Шаблон плану гри
 │   └── aar.md                   Розбір після гри
 └── dovidka/
     ├── skorochennia.md          Скорочення
