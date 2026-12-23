@@ -12,7 +12,7 @@ sidebar:
 | Новачок                       | [Стрілець](/roli/rifleman/), [Структура сторони](/osnovy/struktura/) і [Зони загрози](/osnovy/zony-zahrozy/)           |
 | FTL (командир вогневої групи) | [FTL](/roli/ftl/), [уроки](/uroky/urok-1-kolona/) і обидва [принципи командира](/pryntsypy/sl-ne-na-vistri/)           |
 | SL (командир відділення)      | [SL](/roli/sl/), [80/20](/pryntsypy/80-20/), [SL не на вістрі](/pryntsypy/sl-ne-na-vistri/) і [AAR](/planuvannia/aar/) |
-| PL (командир взводу)          | [PL](/roli/pl/), [Шаблон страти](/planuvannia/shablon-straty/) і [AAR](/planuvannia/aar/)                              |
+| PL (командир взводу)          | [PL](/roli/pl/), [Шаблон плану гри](/planuvannia/shablon-planu/) і [AAR](/planuvannia/aar/)                            |
 | Інструктор                    | [Як проводити тренування](/trenuvannia/yak-provodyty/) і сторінку тренування до свого уроку                            |
 
 Усі ролі в одній таблиці: [Огляд ролей](/roli/ohliad/).

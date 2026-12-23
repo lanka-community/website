@@ -59,7 +59,8 @@ test.describe('selection button', () => {
 	test('appears for a selection across several paragraphs', async ({ page }) => {
 		await page.goto('/');
 
-		await dragSelect(page, 'Цей посібник вчить грати', 'Більшість проєктів та ігор');
+		const paragraphs = page.locator('.sl-markdown-content > p');
+		await dragSelect(page, paragraphs.nth(0), paragraphs.nth(1));
 
 		await expect(pin(page)).toBeVisible();
 	});

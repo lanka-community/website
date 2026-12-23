@@ -3,6 +3,8 @@ import vercel from '@astrojs/vercel';
 import starlight from '@astrojs/starlight';
 import starlightThemeRapide from 'starlight-theme-rapide';
 import starlightLinksValidator from 'starlight-links-validator';
+import { confirmedPages } from './src/confirmed-pages';
+import { draftPages } from './src/plugins/draft-pages';
 
 export default defineConfig({
 	adapter: vercel({ webAnalytics: { enabled: true } }),
@@ -14,7 +16,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Ланка — посібник',
-			plugins: [starlightThemeRapide(), starlightLinksValidator()],
+			plugins: [starlightThemeRapide(), draftPages(confirmedPages), starlightLinksValidator()],
 			customCss: ['./src/styles/theme.css'],
 			components: {
 				ThemeProvider: './src/components/ThemeProvider.astro',
