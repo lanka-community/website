@@ -5,6 +5,7 @@
  */
 export const confirmedPages = [
 	'index',
+	'pochatok/shliakh-hravtsia',
 	'pochatok/de-pratsiuie',
 	'pochatok/z-choho-pochaty',
 	'osnovy/zony-zahrozy',

@@ -13,7 +13,7 @@ The players who play regularly and help teach others. It describes activity, not
 _Avoid_: Members, officers, staff
 
 **Clan** (Клан):
-A small group of players, often about 5, who come to the Community and its Events together. A Clan is part of the Community, not the Community itself.
+A small group of players, often about 5, who come to the Community and its Events together. A Clan is part of the Community, not the Community itself. In a match, a Clan stays together as one squad with its own SL, and it learns the whole Player path like every other player.
 _Avoid_: Special group, cell
 
 **Clan rep** (Представник клану):
@@ -64,6 +64,30 @@ _Avoid_: One Life event, one-life TvT
 The written plan of one topic: what players learn, why it works, and how they practise it. One Lesson can be practised in many Drills.
 _Avoid_: Drill, тренування (for the written plan)
 
+**Player path** (Шлях гравця):
+The base that every player of the platoon learns, in seven stages from top to bottom: why, player, movement, fire and movement, Battle drills, platoon, real game. It is the same for every role, is open to everyone, and gives no rank.
+_Avoid_: Course, курс, recruit path
+
+**Solo task** (Самостійне завдання):
+A task of 10–15 minutes that a player does alone in the game, before a Drill.
+_Avoid_: Homework, домашнє завдання
+
+**Battle drill** (Бойова вправа):
+An action that the squad knows in advance and starts at once in a fight, without a long explanation. There are four: react to contact, break contact, squad attack, clear a building. A Battle drill is the action; a Drill is the meeting where players practise it.
+_Avoid_: Drill (for the action), вправа (without "бойова"), бойовий прийом
+
+**Far contact** (Дальній контакт):
+A fight with an enemy who is farther away than a grenade throw. The squad shoots back, takes cover, and reports, and the SL chooses what to do next.
+_Avoid_: Far ambush, засідка
+
+**Near contact** (Ближній контакт):
+A fight with an enemy within a grenade throw. Players shoot back, throw smoke, and attack through the enemy at once, without a Command.
+_Avoid_: Near ambush, засідка
+
+**3D**:
+The report about an enemy, in this order: direction, distance, description (who and how many).
+_Avoid_: Contact report, SALUTE
+
 **Drill** (Тренування):
 One meeting in the game where players practise one or more Lessons.
 _Avoid_: Lesson, урок (for the meeting)
@@ -73,7 +97,7 @@ The fixed words a Leader says to start an action, such as a formation or a stop.
 _Avoid_: Order, наказ
 
 **Check** (Перевірка):
-The test at the end of a Drill that shows whether the group has learned a Lesson. A Lesson is done when the group passes its Check in two Drills in a row.
+The test at the end of a Drill that shows whether the group has learned a Lesson. A Lesson is done when the group passes two Checks: the full one at the end of the Drill, and a short one in the warm-up of the next Drill.
 _Avoid_: Exam, екзамен
 
 **Drill log** (Журнал тренування):
