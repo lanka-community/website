@@ -9,6 +9,7 @@ sidebar:
 
 | Скорочення     | Англійською                             | Що означає                                            |
 | -------------- | --------------------------------------- | ----------------------------------------------------- |
+| **3D**         | Direction, Distance, Description        | Доповідь про ворога: напрямок, дистанція, опис        |
 | **AA**         | Assembly Area / Anti-Air                | Район зосередження / протиповітряна оборона           |
 | **ACE Report** | Ammo, Casualty, Equipment               | Доповідь про боєприпаси, втрати і спорядження         |
 | **AL**         | Assault Lane                            | Смуга штурму                                          |
@@ -17,7 +18,7 @@ sidebar:
 | **ARFR**       | Advanced Ranger First Responder         | Розширена перша допомога                              |
 | **ASR**        | Alternate Supply Route                  | Запасний маршрут постачання                           |
 | **AT**         | Anti-Tank                               | Протитанковий: гранатометник або його зброя           |
-| **BD6**        | Battle Drill 6 (Enter and Clear a Room) | Бойовий прийом 6: вхід і зачистка кімнати             |
+| **BD6**        | Battle Drill 6 (Enter and Clear a Room) | Бойова вправа 6: вхід і зачистка кімнати              |
 | **BDA**        | Battle / Bomb Damage Assessment         | Оцінка завданих втрат                                 |
 | **BP**         | Blocking Position / Battle Position     | Блокувальна позиція / бойова позиція                  |
 | **CAS**        | Close Air Support                       | Безпосередня авіаційна підтримка                      |
