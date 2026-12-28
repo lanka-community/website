@@ -37,6 +37,7 @@ export default defineConfig({
 				{ label: 'Основи для всіх', items: [{ autogenerate: { directory: 'osnovy' } }] },
 				{ label: 'Ролі', items: [{ autogenerate: { directory: 'roli' } }] },
 				{ label: 'Уроки', items: [{ autogenerate: { directory: 'uroky' } }] },
+				{ label: 'Самостійні завдання', items: [{ autogenerate: { directory: 'samostiino' } }] },
 				{ label: 'Тренування', items: [{ autogenerate: { directory: 'trenuvannia' } }] },
 				{ label: 'Принципи командира', items: [{ autogenerate: { directory: 'pryntsypy' } }] },
 				{ label: 'Планування', items: [{ autogenerate: { directory: 'planuvannia' } }] },
